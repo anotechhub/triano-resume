@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Mail, Phone, ArrowRight } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
@@ -39,7 +39,9 @@ const InstagramIcon = () => (
 );
 
 const ThreadsIcon = () => (
-  <img src="https://cdn.simpleicons.org/threads/9ca3af" alt="Threads Icon" className="w-5 h-5" />
+  <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4" aria-hidden="true">
+    <path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/>
+  </svg>
 );
 
 const socialLinks = [
@@ -67,7 +69,7 @@ const socialLinks = [
 
 export function HeroRevised() {
   return (
-    <Section id="home" className="relative min-h-screen flex items-center bg-bg pt-16">
+    <Section id="home" className="relative bg-bg pt-28 pb-12 md:pt-32 md:pb-16">
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           {/* Left: Content */}
@@ -78,7 +80,7 @@ export function HeroRevised() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
             >
-              <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-text mb-4 leading-none tracking-tight">
+              <h1 className="text-5xl md:text-6xl font-bold text-text mb-4 leading-none tracking-tight">
                 Triano Nurhikmat
               </h1>
             </motion.div>
@@ -100,7 +102,7 @@ export function HeroRevised() {
               transition={{ duration: 0.5, delay: 0.3 }}
               className="text-base sm:text-lg md:text-xl text-muted mb-8 leading-relaxed"
             >
-              Building & shipping production-ready data/AI systems on GCP (Vertex AI, BigQuery) and AWS with MLOps best practices. Specialized in GenAI (Gemini) and scalable data infrastructure.
+              Data & AI Solutions at Cloudera Indonesia. I build and ship production-ready data/AI systems on GCP (Vertex AI, BigQuery) and AWS, with MLOps best practices and GenAI (Gemini).
             </motion.p>
 
             {/* CTAs */}
@@ -111,16 +113,10 @@ export function HeroRevised() {
               className="flex flex-wrap gap-4 mb-8"
             >
               <Button asChild size="lg" className="rounded-2xl">
-                <a href="#contact" className="inline-flex items-center gap-2">
-                  Hire Me
-                  <ArrowRight className="w-5 h-5" />
-                </a>
+                <a href="#contact">Contact Me</a>
               </Button>
               <Button asChild variant="outline" size="lg" className="rounded-2xl">
-                <a href="/Triano_Nurhikmat_CV.pdf" download className="inline-flex items-center gap-2">
-                  Download Resume
-                  <ArrowRight className="w-5 h-5" />
-                </a>
+                <a href="#projects">See My Projects</a>
               </Button>
             </motion.div>
 
@@ -140,16 +136,16 @@ export function HeroRevised() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.3, delay: 0.6 + index * 0.1 }}
-                  className="flex items-center gap-3 sm:gap-4 bg-dark-card border border-white/10 rounded-2xl p-3 sm:p-4 flex-1 min-w-full sm:min-w-[200px] max-w-full sm:max-w-[280px] hover:border-lime/30 transition-all"
+                  className="flex items-center gap-3 sm:gap-4 bg-dark-card border border-line rounded-2xl p-3 sm:p-4 flex-1 min-w-full sm:min-w-[200px] max-w-full sm:max-w-[280px] hover:border-lime/30 transition-all"
                 >
                   <div className="w-12 h-12 rounded-full bg-lime/10 flex items-center justify-center flex-shrink-0">
                     {contact.icon && <contact.icon className="w-5 h-5 text-lime" />}
                   </div>
                   <div className="overflow-hidden">
-                    <p className="text-white/50 text-xs mb-1">
-                      {contact.icon === Phone ? "Make A Call" : "Email Us"}
+                    <p className="text-ink-2 text-xs mb-1">
+                      {contact.icon === Phone ? "WhatsApp" : "Email"}
                     </p>
-                    <p className="text-white text-sm font-medium hover:text-lime transition-colors truncate">
+                    <p className="text-navy text-sm font-medium truncate">
                       {contact.label}
                     </p>
                   </div>
@@ -173,7 +169,7 @@ export function HeroRevised() {
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.3, delay: 0.8 + index * 0.1 }}
-                  className="flex items-center gap-2 px-4 py-2 rounded-full bg-surface text-muted hover:bg-border hover:text-primary transition-all border border-border"
+                  className="flex min-h-11 items-center gap-2 px-4 py-2 rounded-xl bg-surface text-muted hover:bg-border hover:text-primary transition-colors border border-border"
                 >
                   <social.icon />
                   <span className="text-sm font-medium">{social.label}</span>
@@ -189,15 +185,21 @@ export function HeroRevised() {
             transition={{ duration: 0.8, delay: 0.3 }}
             className="relative"
           >
-            <div className="relative w-full aspect-square max-w-md mx-auto overflow-hidden rounded-full">
-              <div className="absolute inset-0 bg-primary/20 rounded-full blur-3xl"></div>
+            {/* Arch frame, same treatment as the INSTAT 2026 deck */}
+            <div className="relative mx-auto w-full max-w-[300px] sm:max-w-[360px] lg:max-w-[390px] lg:ml-auto lg:mr-4">
+              <div
+                aria-hidden="true"
+                className="absolute inset-x-[4%] top-[14%] bottom-0 rounded-t-full rounded-b-2xl bg-teal"
+              />
               <Image
-                src="/hero-image.png"
+                src="/triano-cutout.webp"
                 alt="Triano Nurhikmat"
-                width={500}
-                height={500}
-                className="relative z-10 rounded-full w-full h-full object-cover border-4 border-primary/30 scale-110"
+                width={1086}
+                height={1448}
+                className="relative z-10 h-auto w-full"
+                sizes="(min-width: 1024px) 390px, (min-width: 640px) 360px, 300px"
                 priority
+                fetchPriority="high"
               />
             </div>
           </motion.div>

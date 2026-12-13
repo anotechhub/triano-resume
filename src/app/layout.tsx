@@ -1,45 +1,45 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
+import { MotionProvider } from "@/components/motion-provider";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"] });
 
+const title = "Triano Nurhikmat (Anno) · Data & AI Solutions at Cloudera";
+const description =
+  "Data & AI Solutions at Cloudera Indonesia. Previously Data Scientist and Data Analytics & BI Manager at Datalabs, building data warehouses, ML models, and Gemini-based systems on GCP and AWS.";
+
 export const metadata: Metadata = {
-  title: "Triano Nurhikmat (Anno) - AI & Data Engineer",
-  description:
-    "AI & Data Engineer specializing in MLOps, GenAI (Gemini), GCP & AWS. Building and shipping data/AI systems with best practices.",
+  title,
+  description,
   keywords: [
-    "AI Engineer",
+    "Data & AI Solutions",
+    "Cloudera",
     "Data Engineer",
     "MLOps",
     "Machine Learning",
+    "Generative AI",
     "GCP",
     "AWS",
     "Vertex AI",
     "BigQuery",
     "Gemini",
-    "Data Analytics",
+    "AnoTechHub",
   ],
   authors: [{ name: "Triano Nurhikmat" }],
-  viewport: {
-    width: "device-width",
-    initialScale: 1,
-    maximumScale: 5,
-  },
   openGraph: {
     type: "website",
     locale: "en_US",
     url: "https://trianonurhikmat.com",
-    title: "Triano Nurhikmat (Anno) - AI & Data Engineer",
-    description:
-      "AI & Data Engineer specializing in MLOps, GenAI (Gemini), GCP & AWS. Building and shipping data/AI systems with best practices.",
-    siteName: "Triano Nurhikmat Portfolio",
+    title,
+    description,
+    siteName: "Triano Nurhikmat",
   },
+  // No share image exists yet, so use the small card instead of an empty large one.
   twitter: {
-    card: "summary_large_image",
-    title: "Triano Nurhikmat (Anno) - AI & Data Engineer",
-    description:
-      "AI & Data Engineer specializing in MLOps, GenAI (Gemini), GCP & AWS.",
+    card: "summary",
+    title,
+    description,
   },
   robots: {
     index: true,
@@ -54,6 +54,41 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  themeColor: "#f8f4e9",
+};
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Triano Nurhikmat",
+  alternateName: "Anno",
+  jobTitle: "Data & AI Solutions",
+  worksFor: { "@type": "Organization", name: "Cloudera" },
+  alumniOf: { "@type": "CollegeOrUniversity", name: "Universitas Islam Indonesia" },
+  description,
+  url: "https://trianonurhikmat.com",
+  sameAs: [
+    "https://www.linkedin.com/in/trianonurhikmat/",
+    "https://github.com/Triano123/",
+    "https://www.instagram.com/anotechhub/",
+    "https://www.threads.com/@anotechhub",
+  ],
+  knowsAbout: [
+    "Machine Learning",
+    "Generative AI",
+    "Data Engineering",
+    "MLOps",
+    "Google Cloud Platform",
+    "AWS",
+    "Vertex AI",
+    "BigQuery",
+  ],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -64,35 +99,12 @@ export default function RootLayout({
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Person",
-              name: "Triano Nurhikmat",
-              alternateName: "Anno",
-              jobTitle: "AI & Data Engineer",
-              description:
-                "AI & Data Engineer specializing in MLOps, GenAI (Gemini), GCP & AWS",
-              url: "https://trianonurhikmat.com",
-              sameAs: [
-                "https://www.linkedin.com/in/trianonurhikmat/",
-                "https://github.com/trianonurhikmat",
-              ],
-              knowsAbout: [
-                "Machine Learning",
-                "Data Engineering",
-                "MLOps",
-                "Google Cloud Platform",
-                "AWS",
-                "Vertex AI",
-                "BigQuery",
-                "Artificial Intelligence",
-              ],
-            }),
-          }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
       </head>
-      <body className={inter.className}>{children}</body>
+      <body className={inter.className}>
+        <MotionProvider>{children}</MotionProvider>
+      </body>
     </html>
   );
 }
