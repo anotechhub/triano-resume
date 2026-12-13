@@ -10,58 +10,69 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Black/Yellow (Lime) theme colors
-        bg: "#0a0a0a",       // pure black background
-        surface: "#1a1a1a",  // card/section surface
+        // AnoTechHub identity (same palette as the INSTAT 2026 deck): cream paper, teal, navy, coral
+        bg: "#f8f4e9",        // cream page background
+        surface: "#fffdf8",   // paper: chips, cards
         primary: {
-          DEFAULT: "#c4f82a", // lime green for buttons/links
-          600: "#a8d624",     // hover lime
-          foreground: "#0a0a0a",
+          DEFAULT: "#06666c", // teal-ink: links, accents (6:1 on cream)
+          600: "#073747",     // deep: hover
+          foreground: "#ffffff",
         },
         accent: {
-          DEFAULT: "#c4f82a",   // lime accent for tags/badges
-          foreground: "#0a0a0a",
-        },
-        text: "#ffffff",     // primary text - white
-        muted: {
-          DEFAULT: "#a1a1a1",    // secondary text - gray
-          foreground: "#a1a1a1",
-        },
-        border: "#2a2a2a",   // borders
-        // Legacy mappings for compatibility
-        dark: {
-          DEFAULT: "#0a0a0a",
-          lighter: "#1a1a1a",
-          card: "#1a1a1a",
-        },
-        lime: {
-          DEFAULT: "#c4f82a",
-          light: "#d4ff4a",
-          dark: "#a8d624",
-        },
-        // Other colors
-        cream: "#f8f5ed",
-        mint: "#93DECE",
-        navy: "#0a0a0a",
-        input: "#2a2a2a",
-        ring: "#c4f82a",
-        background: "#0a0a0a",
-        foreground: "#ffffff",
-        secondary: {
-          DEFAULT: "#1a1a1a",
+          DEFAULT: "#087e85", // teal
           foreground: "#ffffff",
+        },
+        text: "#062d43",      // navy: primary text
+        muted: {
+          DEFAULT: "#3d5a64", // ink-2: secondary text
+          foreground: "#3d5a64",
+        },
+        border: "#c9ddd8",    // line
+        // Section and card tokens (names kept from the previous dark theme)
+        dark: {
+          DEFAULT: "#f8f4e9",
+          lighter: "#eef7f3",
+          card: "#fffdf8",
+        },
+        lime: {               // legacy name: now the teal accent
+          DEFAULT: "#06666c",
+          light: "#087e85",
+          dark: "#073747",
+        },
+        cream: "#f8f4e9",
+        mint: "#e3f3ec",
+        navy: "#062d43",
+        deep: "#073747",
+        teal: "#087e85",
+        coral: {
+          DEFAULT: "#f16b4d",
+          btn: "#bb4329",
+        },
+        ink: {
+          DEFAULT: "#0b3446",
+          2: "#3d5a64",
+          3: "#4a6670",
+        },
+        line: "#c9ddd8",
+        input: "#c9ddd8",
+        ring: "#062d43",
+        background: "#f8f4e9",
+        foreground: "#062d43",
+        secondary: {
+          DEFAULT: "#fffdf8",
+          foreground: "#062d43",
         },
         destructive: {
           DEFAULT: "#ef4444",
           foreground: "#ffffff",
         },
         popover: {
-          DEFAULT: "#1a1a1a",
-          foreground: "#ffffff",
+          DEFAULT: "#fffdf8",
+          foreground: "#062d43",
         },
         card: {
-          DEFAULT: "#1a1a1a",
-          foreground: "#ffffff",
+          DEFAULT: "#fffdf8",
+          foreground: "#062d43",
         },
       },
       borderRadius: {

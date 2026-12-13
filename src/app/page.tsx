@@ -19,19 +19,15 @@ export default function Home() {
         <ProjectsDark />
         <EducationDark />
         <ContactDark />
-
-        {/* Footer */}
-        <footer className="bg-bg border-t border-border py-8">
-          <div className="container mx-auto px-4 text-center">
-            <p className="text-sm text-muted">
-              © {new Date().getFullYear()} Triano Nurhikmat. All rights reserved.
-            </p>
-            <p className="text-xs text-muted/60 mt-2">
-              Built with Next.js, TypeScript, Tailwind CSS, and Framer Motion
-            </p>
-          </div>
-        </footer>
       </main>
+
+      <footer className="bg-bg border-t border-border py-8">
+        <div className="container mx-auto px-4 text-center">
+          <p className="text-sm text-muted">
+            © {new Date().getFullYear()} Triano Nurhikmat · AnoTechHub, Stay TechUp
+          </p>
+        </div>
+      </footer>
     </>
   );
 }

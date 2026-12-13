@@ -13,94 +13,87 @@ const services = [
   "Cloud Architecture (GCP & AWS)",
 ];
 
+// Countable from the CV: first job Oct 2018, ten projects listed, four GCP Professional certificates.
+const facts = [
+  { value: "2018", label: "Working in data & AI since" },
+  { value: "10", label: "Client projects delivered" },
+  { value: "4", label: "Google Cloud Professional certifications" },
+];
+
 export function AboutDark() {
   return (
     <Section id="about" className="bg-dark-lighter">
       <Container>
-        <div className="max-w-6xl mx-auto">
-          {/* Section Header */}
-          <div className="text-center mb-12">
-            <p className="text-white/60 text-sm mb-3">About Me</p>
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
-              Professional{" "}
-              <span className="text-lime">Problem Solutions</span>
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-10">
+            <p className="text-ink-2 text-sm mb-3">About Me</p>
+            <h2 className="text-4xl md:text-5xl font-bold text-navy">
+              Statistician by Training,
               <br />
-              For Data & AI Products
+              <span className="text-lime">Data & AI</span> by Practice
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start max-w-6xl mx-auto">
-          {/* Left Content */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-10 lg:gap-14 items-center">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+            >
+              <p className="text-ink-2 leading-relaxed mb-5">
+                Data & AI Solutions at Cloudera Indonesia, helping enterprises
+                adopt data and AI. Before that, more than seven years at Datalabs,
+                first as a Data Scientist and then leading the Data Analytics and BI
+                team, working on data engineering, MLOps, and generative AI on GCP
+                (Vertex AI, BigQuery) and AWS (SageMaker, Redshift).
+              </p>
 
-            <p className="text-white/60 leading-relaxed mb-6">
-              Data analytics manager with 6+ years of experience specializing in
-              big data engineering, machine learning operations (MLOps), and
-              Generative AI solutions. Proven track record of architecting and
-              deploying scalable AI systems on GCP (Vertex AI, BigQuery) and AWS
-              (SageMaker, Redshift).
-            </p>
+              <p className="text-ink-2 leading-relaxed mb-6">
+                My teams built data warehouses, credit and risk models, and Gemini
+                based monitoring systems for clients such as Otoritas Jasa Keuangan,
+                PT Pegadaian, and Bank BTPNS. I studied statistics at Universitas
+                Islam Indonesia, and I still start every project from the data.
+              </p>
 
-            <p className="text-white/60 leading-relaxed mb-8">
-              Expert in building end-to-end data pipelines, implementing MLOps best
-              practices, and developing production-ready AI applications. Successfully
-              led data teams in delivering high-impact solutions for financial services,
-              government agencies, and enterprise clients.
-            </p>
-
-            {/* Services List */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-              {services.map((service, index) => (
-                <motion.div
-                  key={service}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="flex items-start gap-3"
-                >
-                  <CheckCircle2 className="w-5 h-5 text-lime mt-0.5 flex-shrink-0" />
-                  <span className="text-white/80 text-sm">{service}</span>
-                </motion.div>
-              ))}
-            </div>
-
-          </motion.div>
-
-          {/* Right Content - Image */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="relative max-w-md lg:max-w-lg mx-auto"
-          >
-            <div className="relative">
-              {/* Decorative element */}
-              <div className="absolute -top-6 -right-6 w-24 h-24 bg-lime/20 rounded-full blur-2xl" />
-              <div className="absolute -bottom-6 -left-6 w-32 h-32 bg-teal/20 rounded-full blur-2xl" />
-
-              {/* Image */}
-              <div className="relative bg-dark-card rounded-3xl overflow-hidden border border-white/10">
-                <div className="w-full">
-                  <Image
-                    src="/about-image.png"
-                    alt="About Triano Nurhikmat"
-                    width={500}
-                    height={667}
-                    className="w-full h-auto object-cover"
-                    priority
-                  />
-                </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {services.map((service) => (
+                  <div key={service} className="flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-lime mt-0.5 flex-shrink-0" aria-hidden="true" />
+                    <span className="text-ink text-sm">{service}</span>
+                  </div>
+                ))}
               </div>
-            </div>
-          </motion.div>
-        </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="mx-auto w-full max-w-[300px]"
+            >
+              <div className="overflow-hidden rounded-3xl border border-line bg-teal pt-8 px-5">
+                <Image
+                  src="/triano-cutout.webp"
+                  alt="Triano Nurhikmat"
+                  width={1086}
+                  height={1448}
+                  sizes="300px"
+                  className="w-full h-auto"
+                />
+              </div>
+            </motion.div>
+          </div>
+
+          <dl className="mt-10 grid grid-cols-1 divide-y divide-line border-t border-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+            {facts.map((fact) => (
+              <div key={fact.label} className="px-0 py-5 sm:px-8 sm:py-6 sm:first:pl-0 sm:last:pr-0">
+                <dd className="text-4xl font-bold text-navy tabular-nums">{fact.value}</dd>
+                <dt className="mt-1 text-sm text-ink-2">{fact.label}</dt>
+              </div>
+            ))}
+          </dl>
         </div>
       </Container>
     </Section>

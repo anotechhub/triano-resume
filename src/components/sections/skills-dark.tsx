@@ -5,105 +5,133 @@ import Image from "next/image";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 
-interface SkillCardProps {
-  name: string;
-  image: string;
-  index: number;
+interface SkillGroup {
+  title: string;
+  logo?: string;
+  roundedLogo?: boolean;
+  wordmark?: string;
+  items: string[];
 }
 
-const skills = [
-  { name: "Python", image: "/Python-logo.png" },
-  { name: "GCP", image: "/gcp.png" },
-  { name: "BigQuery", image: "/bigquery.svg" },
-  { name: "Vertex AI", image: "/vertex ai.png" },
-  { name: "SQL", image: "/sql.png" },
-  { name: "AWS", image: "/aws.png" },
-  { name: "TensorFlow", image: "/tensorflow.png" },
-  { name: "Docker", image: "/docker.png" },
+// Items come from the CV "Tech Stack & Skills", the project tool lists, and the owner's additions (Dec 2026).
+const groups: SkillGroup[] = [
+  {
+    title: "Agentic AI & LLM",
+    logo: "/agentic-ai.webp",
+    roundedLogo: true,
+    items: ["Agentic AI", "LangGraph", "LangChain", "vLLM", "Qdrant"],
+  },
+  {
+    title: "Cloudera",
+    wordmark: "/cloudera-logo.png",
+    items: ["Cloudera AI", "Cloudera Data Warehouse", "Cloudera Data Engineering", "Data Platform", "CDSW"],
+  },
+  {
+    title: "Google Cloud",
+    logo: "/gcp.png",
+    items: ["Vertex AI", "Gemini", "BigQuery & BigQuery ML", "Cloud Run", "Cloud Functions", "Dataflow", "Pub/Sub", "Cloud SQL", "Vision AI", "AutoML"],
+  },
+  {
+    title: "AWS",
+    logo: "/aws.png",
+    items: ["SageMaker", "Redshift", "Lambda", "Step Functions", "CloudWatch"],
+  },
+  {
+    title: "Languages & ML",
+    logo: "/Python-logo.png",
+    items: ["Python", "SQL", "R", "Supervised & unsupervised ML", "Deep learning", "Generative AI"],
+  },
+  {
+    title: "Data & BI",
+    logo: "/sql.png",
+    items: ["Looker & Looker Studio", "Tableau", "Power BI", "Superset", "Matplotlib", "Seaborn", "ggplot2"],
+  },
 ];
-
-function SkillCard({ name, image, index }: SkillCardProps) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.9 }}
-      whileInView={{ opacity: 1, scale: 1 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.3, delay: index * 0.05 }}
-      whileHover={{ y: -8, scale: 1.05 }}
-      className="group relative bg-dark-card border-2 border-white/10 rounded-3xl p-6 hover:border-lime hover:shadow-xl hover:shadow-lime/20 transition-all text-center cursor-pointer"
-    >
-      {/* Active State Indicator - Top corners */}
-      <div className="absolute -top-1 -left-1 w-3 h-3 bg-lime rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
-      <div className="absolute -top-1 -right-1 w-3 h-3 bg-lime rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
-      <div className="absolute -bottom-1 -left-1 w-3 h-3 bg-lime rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
-      <div className="absolute -bottom-1 -right-1 w-3 h-3 bg-lime rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
-
-      {/* Image */}
-      <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-white/5 flex items-center justify-center p-3 group-hover:bg-lime/10 group-hover:scale-110 transition-all">
-        <div className="relative w-full h-full">
-          <Image
-            src={image}
-            alt={name}
-            fill
-            className="object-contain"
-            sizes="64px"
-          />
-        </div>
-      </div>
-
-      {/* Name */}
-      <h3 className="text-lg font-bold text-white group-hover:text-lime transition-colors">
-        {name}
-      </h3>
-
-      {/* Glow effect on hover */}
-      <div className="absolute inset-0 rounded-3xl bg-lime/5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
-    </motion.div>
-  );
-}
 
 export function SkillsDark() {
   return (
     <Section id="tech-stack" className="bg-dark-lighter">
       <Container>
-        <div className="flex flex-col lg:flex-row gap-12 lg:gap-20">
+        <div className="flex flex-col lg:flex-row gap-10 lg:gap-16">
           {/* Left Content */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
             className="lg:w-1/3"
           >
-            <p className="text-white/60 text-sm mb-3">My Skills</p>
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
-              Let&apos;s Explore Popular
+            <p className="text-ink-2 text-sm mb-3">My Skills</p>
+            <h2 className="text-4xl md:text-5xl font-bold text-navy mb-6">
+              The <span className="text-lime">Tools</span> Behind
               <br />
-              <span className="text-lime">Skills & Experience</span>
+              My Work
             </h2>
 
-            <p className="text-white/60 leading-relaxed mb-8">
-              Specialized in cutting-edge data and AI technologies with proven expertise
-              in building production-grade systems. Continuously learning and adapting to
-              emerging technologies in the ML/AI ecosystem.
+            <p className="text-ink-2 leading-relaxed mb-8">
+              Python and SQL for analysis and pipelines. BigQuery and Vertex AI with
+              Gemini on Google Cloud. SageMaker, Redshift, and Lambda on AWS. Today
+              also agentic AI with LangGraph, vLLM, and Qdrant on Cloudera.
             </p>
 
-            <Button
-              asChild
-              className="bg-lime text-dark hover:bg-lime/90 font-semibold rounded-full px-8"
-            >
-              <a href="#contact">Learn More →</a>
+            <Button asChild className="rounded-xl px-8 font-semibold">
+              <a href="#projects">See Where I Used Them</a>
             </Button>
           </motion.div>
 
-          {/* Right Content - Skills Grid */}
-          <div className="lg:w-2/3">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              {skills.map((skill, index) => (
-                <SkillCard key={skill.name} {...skill} index={index} />
-              ))}
-            </div>
+          {/* Right Content - Skill groups */}
+          <div className="grid gap-4 sm:grid-cols-2 lg:w-2/3">
+            {groups.map((group, index) => (
+              <motion.section
+                key={group.title}
+                aria-labelledby={`skills-${index}`}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: index * 0.06 }}
+                className="rounded-2xl border border-line bg-dark-card p-5"
+              >
+                <div className="mb-4 flex min-h-7 items-center gap-3">
+                  {group.wordmark ? (
+                    <h3 id={`skills-${index}`} className="flex items-center">
+                      <Image
+                        src={group.wordmark}
+                        alt={group.title}
+                        width={4000}
+                        height={488}
+                        className="h-5 w-auto"
+                      />
+                    </h3>
+                  ) : (
+                    <>
+                      {group.logo && (
+                        <Image
+                          src={group.logo}
+                          alt=""
+                          width={28}
+                          height={28}
+                          className={`h-7 w-7 object-contain ${group.roundedLogo ? "rounded-md object-cover" : ""}`}
+                        />
+                      )}
+                      <h3 id={`skills-${index}`} className="text-lg font-bold text-navy">
+                        {group.title}
+                      </h3>
+                    </>
+                  )}
+                </div>
+                <ul className="flex flex-wrap gap-2">
+                  {group.items.map((item) => (
+                    <li key={item}>
+                      <Badge variant="outline" className="text-sm">
+                        {item}
+                      </Badge>
+                    </li>
+                  ))}
+                </ul>
+              </motion.section>
+            ))}
           </div>
         </div>
       </Container>

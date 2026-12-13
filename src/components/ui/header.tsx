@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { motion } from "framer-motion";
+import Image from "next/image";
 import { Menu, X } from "lucide-react";
 import { Button } from "./button";
 
@@ -53,8 +54,15 @@ export function Header() {
             href="/"
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
-            className="text-2xl font-bold text-text hover:text-primary transition-colors"
+            className="flex min-h-11 items-center gap-3 text-2xl font-bold text-text hover:text-primary transition-colors"
           >
+            <Image
+              src="/brand-mark.png"
+              alt=""
+              width={256}
+              height={222}
+              className="h-8 w-auto"
+            />
             Anotechhub
           </motion.a>
 
@@ -74,7 +82,7 @@ export function Header() {
                   initial={{ opacity: 0, y: -10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.1 + index * 0.05 }}
-                  className={`relative text-sm font-medium transition-colors ${
+                  className={`relative flex min-h-11 items-center text-sm font-medium transition-colors ${
                     isActive ? "text-primary" : "text-muted hover:text-primary"
                   }`}
                 >
@@ -83,7 +91,7 @@ export function Header() {
                   {isActive && (
                     <motion.div
                       layoutId="activeSection"
-                      className="absolute -bottom-1 left-0 right-0 h-0.5 bg-primary"
+                      className="absolute bottom-2 left-0 right-0 h-0.5 bg-primary"
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       transition={{ duration: 0.3 }}
@@ -98,9 +106,10 @@ export function Header() {
           <Button
             variant="ghost"
             size="icon"
-            className="md:hidden text-text hover:bg-surface hover:text-primary"
+            className="md:hidden h-11 w-11 text-text hover:bg-surface hover:text-primary"
             onClick={() => setIsOpen(!isOpen)}
-            aria-label="Toggle menu"
+            aria-label={isOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isOpen}
           >
             {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </Button>
@@ -114,14 +123,14 @@ export function Header() {
             exit={{ opacity: 0, height: 0 }}
             className="md:hidden py-4 border-t border-border"
           >
-            <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-1">
               {navItems.map((item) => {
                 const isActive = activeSection === item.href.substring(1);
                 return (
                   <a
                     key={item.href}
                     href={item.href}
-                    className={`relative text-sm font-medium transition-colors py-2 flex items-center ${
+                    className={`relative min-h-11 text-base font-medium transition-colors py-2 flex items-center ${
                       isActive ? "text-primary" : "text-muted hover:text-primary"
                     }`}
                     onClick={() => setIsOpen(false)}
